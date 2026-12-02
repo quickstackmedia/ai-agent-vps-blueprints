@@ -1,0 +1,22 @@
+{
+  "name": "QuickStack Claude Code 24/7 Sandboxed VPS",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "remoteUser": "agent",
+  "runArgs": [
+    "--cap-add=NET_ADMIN",
+    "--cap-add=NET_RAW",
+    "--memory=10g",
+    "--cpus=3.0"
+  ],
+  "containerEnv": {
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "CLAUDE_CONFIG_DIR": "/home/agent/.claude"
+  },
+  "postStartCommand": "sudo /usr/local/bin/init-firewall.sh",
+  "mounts": [
+    "source=claude-code-state,target=/home/agent/.claude,type=volume"
+  ]
+}
