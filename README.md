@@ -1,33 +1,43 @@
-# QuickStack Media — Production AI Agent & n8n VPS Blueprints (2026)
+# QuickStack Media — 24/7 AI Agent VPS & n8n Queue-Mode Starter Blueprints (2026)
 
-Hardened, copy-paste Docker & Dev Container blueprints for running 24/7 AI coding agents (**Claude Code**, **Codex CLI**, **OpenClaw**, **Hermes Agent**) and **n8n Queue Mode (Redis + PostgreSQL + pgvector)** on CPU-only Linux KVM VPS infrastructure—zero GPU bills and zero per-task SaaS bloat.
+[![Deploy Claude Code on Hostinger KVM](https://img.shields.io/badge/Deploy_Claude_Code-Hostinger_KVM_4%2F8-673DE6?style=for-the-badge)](https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250598&source=github&url_id=6266)
+[![Deploy n8n Queue Mode on Hostinger KVM](https://img.shields.io/badge/Deploy_n8n_Queue_Mode-Hostinger_KVM_4%2F8-FF6D5A?style=for-the-badge)](https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250598&source=github&url_id=4653)
 
-## Quick Deploy on Hostinger KVM VPS (24-Month Promo)
+**Verified Partner Discount:** Click either Hostinger KVM badge above first, then apply code **`QUICKSTACK10`** at checkout for an extra **10% off** 12- or 24-month VPS plans (KVM 4 drops to ~$11.69/mo; KVM 8 to ~$23.39/mo).
 
-- **Single Agent / 50k Monthly n8n Runs (Recommended Baseline):** **KVM 4** (4 vCPU, 16 GB RAM, 200 GB NVMe — $12.99/mo 24-mo promo, renews $28.99/mo)
-- **Multi-Agent / Team Stack + Local `pgvector`:** **KVM 8** (8 vCPU, 32 GB RAM, 400 GB NVMe — $25.99/mo 24-mo promo, renews $49.99/mo)
+---
 
-[![Deploy Claude Code on Hostinger KVM 4 / KVM 8](https://img.shields.io/badge/Deploy%20Claude%20Code-Hostinger%20KVM%204%20%2F%208-673de6?style=for-the-badge)](https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250598&source=github&url_id=6266)
-[![Deploy n8n Queue Mode on Hostinger KVM 4 / KVM 8](https://img.shields.io/badge/Deploy%20n8n%20Queue%20Mode-Hostinger%20KVM%204%20%2F%208-ff6d5a?style=for-the-badge)](https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250598&source=github&url_id=4653)
+## Interactive 2026 TCO Calculators (Free)
 
-## Included Blueprints
+- **AI Agent VPS Sizer (KVM 1–8):** https://site.quickstackmedia.workers.dev
+- **Make.com vs n8n Cloud vs Self-Hosted VPS TCO:** https://site.quickstackmedia.workers.dev/make-vs-n8n-calculator.html
+- **OpenAI Nov 30 Shutdown & Jan 14, 2027 Migration Estimator:** https://site.quickstackmedia.workers.dev/openai-migration-estimator.html
 
-1. **`claude-code-vps-starter/`** — Non-root Dev Container (`node:22-bookworm-slim`) + strict IPv4/IPv6 `iptables` outbound egress firewall (`init-firewall.sh`) allowing only Anthropic API, GitHub, and npm so 24/7 autonomous coding agents cannot exfiltrate secrets or hit unauthorized endpoints.
-2. **`n8n-queue-mode-kvm4/`** — Production Docker Compose stack separating `n8n-main`, `n8n-webhook`, `n8n-worker` (`--concurrency=10`, 2 replicas), Redis 7 (`--maxmemory-policy noeviction`), and PostgreSQL 16 with `pgvector` pre-installed (`EXECUTIONS_DATA_PRUNE=true`, shared `N8N_ENCRYPTION_KEY`).
+---
 
-## Quick Start
+## What's Inside This Public Starter Repo
 
-```bash
-git clone https://github.com/quickstackmedia/ai-agent-vps-blueprints.git
-cd ai-agent-vps-blueprints/n8n-queue-mode-kvm4
-cp .env.example .env
-# Edit .env with strong 32-byte secrets (openssl rand -hex 32)
-docker compose up -d
-```
+- `claude-code-vps-starter/` — Sandboxed Dev Container (`devcontainer.json`, `Dockerfile`) + default-DROP `iptables`/`ipset` egress firewall (`scripts/init-firewall.sh`) for running Claude Code 24/7 on a dedicated Linux VPS.
+- `n8n-queue-mode-kvm4/` — Starter `docker-compose.yml` and `.env.example` using `EXECUTIONS_MODE=queue`, Redis `--maxmemory-policy noeviction`, PostgreSQL + `pgvector`, and execution pruning guards.
 
-## Benchmarks & Full Engineering Guides
+---
 
-- Full TCO benchmarks & migration guides: [dev.to/quickstackmedia](https://dev.to/quickstackmedia)
-- Canonical Medium mirror: [medium.com/@quickstackmedia](https://medium.com/@quickstackmedia)
+## QuickStack AI Agent VPS Production Packs (Instant Digital ZIP)
 
-*Disclosure: Hostinger links above are affiliate links. QuickStack Media may earn a commission at no extra cost to you.*
+Want hardened, drop-in production bundles without weekend Docker debugging? Delivered instantly via Dodo Payments (Merchant of Record — global cards, Apple Pay, Google Pay, UPI & VAT/GST invoices):
+
+- **Solo Production Pack — $39 USD (One-Time):** Full n8n Queue Mode + PostgreSQL `pgvector` + Redis 7 Compose stack, non-root IPv4/IPv6 Dev Container egress firewall scripts, and automated encrypted Cloudflare R2/S3 `pg_dump` backup scripts (single-developer personal/internal license).  
+  👉 **[Get Solo Production Pack ($39 USD)](https://checkout.dodopayments.com/buy/pdt_0NtLZ0hiXuwj4yJ3k9FUU?quantity=1&singlePage=true)**
+- **Agency Production Pack — $49 USD (One-Time):** Everything in Solo plus commercial multi-client deployment rights across unlimited client-owned servers (n8n SUL-safe), `provision-client-stack.sh`, isolated client Compose blueprints, and OpenAI-to-n8n migration checklists.  
+  👉 **[Get Agency Production Pack ($49 USD)](https://checkout.dodopayments.com/buy/pdt_0NtLZLnUvhS1HEnssX3oN?quantity=1&singlePage=true)**
+
+---
+
+## Editorial Hubs & Verified Stack Links
+
+- **DEV.to Benchmarks:** https://dev.to/quickstackmedia
+- **Medium Publication:** https://medium.com/@quickstackmedia
+- **Hostinger KVM Templates:** [n8n](https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250598&source=github&url_id=4653) · [Claude Code](https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250598&source=github&url_id=6266) · [Codex CLI](https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250598&source=github&url_id=6417) · [OpenClaw](https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250598&source=github&url_id=5780) · [Managed OpenClaw](https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250598&source=github&url_id=6709) · [DeepSeek Harness](https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250598&source=github&url_id=6838) · [Hermes Agent](https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250598&source=github&url_id=6126)
+- **Cloud Alternatives:** [Make.com (10k Free Credits)](https://www.make.com/en/register?pc=quickstackmedia&affiliateSource=github) · [CustomGPT.ai (Managed RAG)](https://customgpt.ai/?fpr=quickstackmedia)
+
+*Disclosure: QuickStack Media may earn an affiliate commission when you sign up through links in our benchmarks at no extra cost to you.*
