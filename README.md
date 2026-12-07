@@ -92,7 +92,7 @@ docker exec -it $(docker compose ps -q redis) redis-cli CONFIG GET maxmemory-pol
 Open `claude-code-vps-starter/` inside your Dev Container runtime and execute `scripts/init-firewall.sh`. The script runs strictly inside the container network namespace (never mutating host VPS `iptables` or Docker `nat` tables) and runs a built-in verification check:
 
 - Unapproved outbound target (`example.com`) must fail (`icmp-admin-prohibited` / timeout).
-- Approved API endpoint (`[api.github.com/zen](https://api.github.com/zen)`) must return HTTP 200.
+- Approved API endpoint (`api.github.com/zen`) must return HTTP 200.
 - IPv6 outbound policies are set to `DROP` by default via `ip6tables`.
 
 ## Honest Limitations (v1.0)
